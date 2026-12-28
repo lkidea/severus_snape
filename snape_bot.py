@@ -259,9 +259,9 @@ async def process_pending_batch(channel: discord.abc.Messageable, delay: float) 
                 chat_kwargs = {
                     "model": MODEL,
                     "messages": messages_payload,
-                    "temperature": 0.75,
+                    "temperature": 0.8,
                     "p": 0.95,
-                    "frequency_penalty": 0.8,
+                    "frequency_penalty": 1,
                     "max_tokens": MAX_OUTPUT_TOKENS,
                 }
                 ##################################

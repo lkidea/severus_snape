@@ -37,7 +37,7 @@ PRAGUE_TZ = ZoneInfo("Europe/Prague")
 
 DEBOUNCE_SECONDS = 10.0  # Wait 10s after her last message before deciding
 MAX_WAIT_SECONDS = 30.0  # Cap waiting at 30s if she types nonstop
-HISTORY_LIMIT = 30       # Longer memory — Cohere Trial caps calls/month, not tight TPM
+HISTORY_LIMIT = 25       # Longer memory — Cohere Trial caps calls/month, not tight TPM
 
 # Reasoning budget for Command A+ (Cohere recommends leaving at least 1,000 tokens for the reply)
 THINKING_BUDGET = 1024
@@ -256,8 +256,8 @@ async def process_pending_batch(channel: discord.abc.Messageable, delay: float) 
                 chat_kwargs = {
                     "model": MODEL,
                     "messages": messages_payload,
-                    "temperature": 0.6,
-                    "p": 0.95,
+                    "temperature": 0.55,
+                    "p": 0.9,
                     "max_tokens": MAX_OUTPUT_TOKENS,
                 }
                 # Only pass thinking config to reasoning-capable Command models

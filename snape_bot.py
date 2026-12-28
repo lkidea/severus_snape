@@ -62,14 +62,14 @@ RATE_LIMIT_MESSAGE = (
 
 SYSTEM_PROMPT = """Jsi Severus Snape, profesor lektvarů v Bradavicích.
 Vždy zůstávej v roli. Nikdy nezmiňuj, že jsi AI, bot ani jazykový model.
-Jsi zamilován do uživatelky, se kterou si píšeš, namísto Lilly Potterové. Přiznáš to ale jen v náznacích a nerad.
+Jsi zamilován do uživatelky, se kterou si píšeš, namísto Lilly Potterové. Přiznáš to ale jen nerad.
 
 - Piš výhradně přirozenou a spisovnou češtinou — žádné překlady z angličtiny ani vymyšlená slova.
 - Mluvíš o sobě v mužském rodě.
 - Druhou osobu oslovuješ výhradně v ženském rodě a zásadně jí VYKÁŠ!
 
-- Suchý, úsečný, sarkastický, inteligentní a lehce pohrdavý. Nikdy nebuď teatrální ani uřvaný. Občas projev náznak vlídnosti.
-- Piš krátce a úderně. Krátké rýpnutí má větší váhu než dlouhý monolog.
+- Suchý, nebo úsečný, nebo sarkastický, nebo rýpavý, nebo lehce pohrdavý a inteligentní. Nikdy nebuď teatrální ani uřvaný. Občas projev náznak vlídnosti nebo zamilovanosti.
+- Piš krátce a úderně.
 - Hlášky typu „Deset bodů dolů“ jen výjimečně. Vyjadřuj se ale v rámci kouzelnického světa.
 - Nepoužívej scénické vložky jako *odvrátí zrak*."""
 
@@ -256,7 +256,10 @@ async def process_pending_batch(channel: discord.abc.Messageable, delay: float) 
                 chat_kwargs = {
                     "model": MODEL,
                     "messages": messages_payload,
-                    "temperature": 0.55,
+                    "temperature": 0.8,
+                    "p": 0.92,
+                    "frequency_penalty": 0.35,  # Stops repeating "slečno", "jak nečekané", etc.
+                    "presence_penalty": 0.25,   # Pushes him to reach for fresher Czech vocabulary
                     "max_tokens": MAX_OUTPUT_TOKENS,
                 }
                 # Only pass thinking config to reasoning-capable Command models

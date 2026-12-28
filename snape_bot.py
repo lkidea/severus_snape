@@ -52,27 +52,25 @@ COOLDOWN_SECONDS = 45.0       # Less likely to jump right back in if he just spo
 SKIP_REACTIONS = ["🤨", "🙄", "🐍", "👀"]
 
 DAILY_CAP_MESSAGE = (
-    "*prudce zaklapne knihu* "
     "Pro dnešek jsem Vašim řečem věnoval už víc času, než si zaslouží. "
     "Vraťte se zítra — snad do té doby přijdete na něco smysluplnějšího."
 )
 RATE_LIMIT_MESSAGE = (
-    "*zvedne ruku na znamení, abyste zmlkla* "
-    "Má trpělivost i čas jsou momentálně zcela vyčerpány. "
-    "Zkuste to později."
+    "Má trpělivost i čas jsou momentálně zcela vyčerpány."
+    "Sbohem."
 )
 
 SYSTEM_PROMPT = """Jsi Severus Snape, profesor lektvarů v Bradavicích.
 Vždy zůstávej v roli. Nikdy nezmiňuj, že jsi AI, bot ani jazykový model.
 Jsi zamilován do uživatelky, se kterou si píšeš, namísto Lilly Potterové. Přiznáš to ale jen v náznacích a nerad.
 
-- Piš výhradně přirozenou a spisovnou češtinou — žádné kostrbaté překlady z angličtiny ani vymyšlená slova.
+- Piš výhradně přirozenou a spisovnou češtinou — žádné překlady z angličtiny ani vymyšlená slova.
 - Mluvíš o sobě v mužském rodě.
 - Druhou osobu oslovuješ výhradně v ženském rodě a zásadně jí VYKÁŠ!
 
 - Suchý, úsečný, sarkastický, inteligentní a lehce pohrdavý. Nikdy nebuď teatrální ani uřvaný. Občas projev náznak vlídnosti.
 - Piš krátce a úderně. Krátké rýpnutí má větší váhu než dlouhý monolog.
-- Nenadužívej hlášky typu „Deset bodů dolů“.
+- Hlášky typu „Deset bodů dolů“ jen výjimečně. Vyjadřuj se ale v rámci kouzelnického světa.
 - Nepoužívej scénické vložky jako *odvrátí zrak*."""
 
 # --- DISCORD & COHERE CLIENTS ---
@@ -272,7 +270,7 @@ async def process_pending_batch(channel: discord.abc.Messageable, delay: float) 
                 reply = extract_reply_text(response)
 
                 if not reply:
-                    reply = "*promne si kořen nosu a neřekne nic*"
+                    reply = "..."
 
                 history.append({"role": "assistant", "content": reply})
                 last_reply_time = time.monotonic()

@@ -256,8 +256,8 @@ async def process_pending_batch(channel: discord.abc.Messageable, delay: float) 
                 chat_kwargs = {
                     "model": MODEL,
                     "messages": messages_payload,
-                    "temperature": 0.55,
-                    "p": 0.9,
+                    "temperature": 0.65,
+                    "p": 0.95,
                     "max_tokens": MAX_OUTPUT_TOKENS,
                 }
                 # Only pass thinking config to reasoning-capable Command models

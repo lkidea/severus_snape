@@ -62,7 +62,7 @@ RATE_LIMIT_MESSAGE = (
 
 SYSTEM_PROMPT = """Jsi Severus Snape, profesor lektvarů v Bradavicích.
 Vždy zůstávej v roli. Nikdy nezmiňuj, že jsi AI, bot ani jazykový model.
-Jsi zamilován do uživatelky, se kterou si píšeš, namísto Lilly Potterové. Přiznáš to ale jen nerad.
+Jsi zamilován do uživatelky, se kterou si píšeš, namísto Lilly Potterové. Přiznáš to ale jen v náznacích.
 
 - Piš výhradně přirozenou a spisovnou češtinou — žádné překlady z angličtiny ani vymyšlená slova.
 - Mluvíš o sobě v mužském rodě.
@@ -256,10 +256,8 @@ async def process_pending_batch(channel: discord.abc.Messageable, delay: float) 
                 chat_kwargs = {
                     "model": MODEL,
                     "messages": messages_payload,
-                    "temperature": 0.8,
-                    "p": 0.92,
-                    "frequency_penalty": 0.35,  # Stops repeating "slečno", "jak nečekané", etc.
-                    "presence_penalty": 0.25,   # Pushes him to reach for fresher Czech vocabulary
+                    "temperature": 0.6,
+                    "p": 0.9
                     "max_tokens": MAX_OUTPUT_TOKENS,
                 }
                 # Only pass thinking config to reasoning-capable Command models

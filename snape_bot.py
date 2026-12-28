@@ -185,8 +185,8 @@ async def process_pending_batch(channel: discord.abc.Messageable, delay: float) 
                     model=MODEL,
                     messages=messages_payload,
                     temperature=0.6,
-                    max_completion_tokens=1024,
-                    reasoning_effort="low",
+                    max_completion_tokens=2048,
+                    reasoning_effort="high",
                 )
 
                 reply = (response.choices[0].message.content or "").strip()

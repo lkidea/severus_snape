@@ -253,13 +253,19 @@ async def process_pending_batch(channel: discord.abc.Messageable, delay: float) 
             async with channel.typing():
                 messages_payload = [{"role": "system", "content": SYSTEM_PROMPT}, *history]
 
+                ##################################
+                ##################################
                 chat_kwargs = {
                     "model": MODEL,
                     "messages": messages_payload,
-                    "temperature": 0.71,
+                    "temperature": 0.75,
                     "p": 0.95,
+                    "frequency_penalty": 0.4,
                     "max_tokens": MAX_OUTPUT_TOKENS,
                 }
+                ##################################
+                ##################################
+                
                 # Only pass thinking config to reasoning-capable Command models
                 if "plus" in MODEL or "reasoning" in MODEL:
                     chat_kwargs["thinking"] = {

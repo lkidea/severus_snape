@@ -261,7 +261,7 @@ async def process_pending_batch(channel: discord.abc.Messageable, delay: float) 
                     "messages": messages_payload,
                     "temperature": 0.75,
                     "p": 0.95,
-                    "frequency_penalty": 0.7,
+                    "frequency_penalty": 0.8,
                     "max_tokens": MAX_OUTPUT_TOKENS,
                 }
                 ##################################

@@ -37,7 +37,7 @@ PRAGUE_TZ = ZoneInfo("Europe/Prague")
 
 DEBOUNCE_SECONDS = 10.0  # Wait 10s after her last message before deciding
 MAX_WAIT_SECONDS = 30.0  # Cap waiting at 30s if she types nonstop
-HISTORY_LIMIT = 20       # Longer memory — Cohere Trial caps calls/month, not tight TPM
+HISTORY_LIMIT = 17       # Longer memory — Cohere Trial caps calls/month, not tight TPM
 
 # Reasoning budget for Command A+ (Cohere recommends leaving at least 1,000 tokens for the reply)
 THINKING_BUDGET = 1024

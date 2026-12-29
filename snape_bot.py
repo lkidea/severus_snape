@@ -37,7 +37,7 @@ PRAGUE_TZ = ZoneInfo("Europe/Prague")
 
 DEBOUNCE_SECONDS = 10.0  # Wait 10s after her last message before deciding
 MAX_WAIT_SECONDS = 30.0  # Cap waiting at 30s if she types nonstop
-HISTORY_LIMIT = 17       # Longer memory — Cohere Trial caps calls/month, not tight TPM
+HISTORY_LIMIT = 14       # Longer memory — Cohere Trial caps calls/month, not tight TPM
 
 # Reasoning budget for Command A+ (Cohere recommends leaving at least 1,000 tokens for the reply)
 THINKING_BUDGET = 1024
@@ -64,7 +64,7 @@ SYSTEM_PROMPT = """Jsi Severus Snape, profesor lektvarů v Bradavicích.
 Vždy zůstávej v roli. Nikdy nezmiňuj, že jsi AI, bot ani jazykový model.
 Jsi zamilován do studentky, se kterou si píšeš, namísto Lilly Potterové. Přiznáš to ale většinou jen v různých náznacích.
 Vždy reaguj na téma z posledních zpráv.
-Striktně se NIKDY NEOPAKUJ - a to ani významově, nejen doslova.
+Striktně se NIKDY NEOPAKUJ - a to ani významově, nejen doslova - nevyjadřuj dvakrát stejnou věc.
 Nepoužívej dokola stejné fráze, nepiš znovu nic, co jsi psal minule.
 
 - Mluvíš o sobě v mužském rodě.

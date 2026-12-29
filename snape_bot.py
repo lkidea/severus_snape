@@ -45,8 +45,8 @@ MAX_OUTPUT_TOKENS = 2048
 
 # --- SELECTIVE REPLY TUNING (0.0 to 1.0) ---
 REPLY_CHANCE_QUESTION = 0.80  # Batch has "?" or is 120+ chars
-REPLY_CHANCE_NORMAL = 0.45    # Regular statements
-REPLY_CHANCE_SHORT = 0.15     # Short filler ("haha", "ok", "jj", emoji/sticker only)
+REPLY_CHANCE_NORMAL = 0.5    # Regular statements
+REPLY_CHANCE_SHORT = 0.25     # Short filler ("haha", "ok", "jj", emoji/sticker only)
 REACTION_ON_SKIP_CHANCE = 0.25
 COOLDOWN_SECONDS = 45.0       # Less likely to jump right back in if he just spoke
 SKIP_REACTIONS = ["🤨", "🙄", "🐍", "👀"]
